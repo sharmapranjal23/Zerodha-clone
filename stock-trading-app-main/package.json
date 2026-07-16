@@ -1,0 +1,14 @@
+{
+    "name": "stock-trading-app-root",
+    "version": "1.0.0",
+    "description": "Root package file for directing Render builds and mono-repository script commands.",
+    "scripts": {
+        "install-backend": "npm install --prefix backend",
+        "start-backend": "node backend/index.js",
+        "install-frontend": "npm install --prefix frontend",
+        "build-frontend": "npm run build --prefix frontend",
+        "install-dashboard": "npm install --prefix dashboard",
+        "build-dashboard": "npm run build --prefix dashboard"
+    },
+    "dependencies": {}
+}

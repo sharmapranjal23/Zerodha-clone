@@ -16,9 +16,8 @@ services:
         sync: false
 
   # 2. Frontend React Client (Static Site)
-  - type: web
+  - type: static
     name: stock-trading-frontend-pranjal
-    env: static
     buildCommand: npm install && npm run build
     publishDir: build
     rootDir: frontend
@@ -27,9 +26,8 @@ services:
         value: https://stock-trading-dashboard-pranjal.onrender.com
 
   # 3. Dashboard React Client (Static Site)
-  - type: web
+  - type: static
     name: stock-trading-dashboard-pranjal
-    env: static
     buildCommand: npm install && npm run build
     publishDir: build
     rootDir: dashboard
