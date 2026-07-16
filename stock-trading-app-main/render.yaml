@@ -1,0 +1,38 @@
+services:
+  # 1. Backend Web Service
+  - type: web
+    name: stock-trading-backend-pranjal
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node index.js
+    rootDir: backend
+    envVars:
+      - key: PORT
+        value: 3002
+      - key: secret
+        value: StockTradingCloneSecretKey123
+      - key: MONGO_URL
+        sync: false
+
+  # 2. Frontend React Client (Static Site)
+  - type: web
+    name: stock-trading-frontend-pranjal
+    env: static
+    buildCommand: npm install && npm run build
+    publishDir: build
+    rootDir: frontend
+    envVars:
+      - key: REACT_APP_DASHBOARD_URL
+        value: https://stock-trading-dashboard-pranjal.onrender.com
+
+  # 3. Dashboard React Client (Static Site)
+  - type: web
+    name: stock-trading-dashboard-pranjal
+    env: static
+    buildCommand: npm install && npm run build
+    publishDir: build
+    rootDir: dashboard
+    envVars:
+      - key: REACT_APP_API_URL
+        value: https://stock-trading-backend-pranjal.onrender.com
